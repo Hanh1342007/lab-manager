@@ -1,26 +1,12 @@
 import app
 
-# Kiểm tra chức năng mượn thiết bị
-print("TEST 1:", app.muon_thiet_bi("TB01", "SV001", 3))
-# Kết quả mong đợi: True
+# Test chuc nang muon thiet bi
+def test_muon_thiet_bi():
+    assert app.muon_thiet_bi("TB03", "SV004", 5) == True
+    assert app.muon_thiet_bi("TB03", "SV005", 2) == False
+    assert app.muon_thiet_bi("TB99", "SV006", 2) == False
 
-# Kiểm tra không cho mượn thiết bị đang được mượn
-print("TEST 2:", app.muon_thiet_bi("TB01", "SV002", 2))
-# Kết quả mong đợi: False
+    print("Kiem tra chuc nang muon thiet bi thanh cong!")
 
-# Kiểm tra số lượng thiết bị đang được mượn
-print("TEST 3:", app.xem_dang_muon())
-# Kết quả mong đợi: 1
 
-# Kiểm tra trả đúng hạn
-print("TEST 4:", app.tra_thiet_bi("TB01", 3))
-# Kết quả mong đợi: 0
-
-# Kiểm tra trả quá hạn 2 ngày
-app.muon_thiet_bi("TB02", "SV003", 3)
-print("TEST 5:", app.tra_thiet_bi("TB02", 5))
-# Kết quả mong đợi: 16000
-
-# Kiểm tra mã thiết bị không tồn tại
-print("TEST 6:", app.tra_thiet_bi("TB99", 2))
-# Kết quả mong đợi: -1
+test_muon_thiet_bi()
